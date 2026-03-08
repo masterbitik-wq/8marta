@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта, дорогие девушки!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Цветущий фон из сакуры -->
+    <div class="cherry-blossoms"></div>
+    
+    <!-- Конфетти (будет создан через JS) -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <main class="container">
+        <!-- Главный заголовок с анимацией -->
+        <section class="hero">
+            <h1 class="main-title">
+                <span class="title-word">С</span>
+                <span class="title-word">8</span>
+                <span class="title-word">Марта!</span>
+            </h1>
+            <div class="flower-decoration">🌸🌷🌺</div>
+        </section>
+
+        <!-- Интерактивная открытка -->
+        <section class="greeting-card">
+            <div class="card" id="greetingCard">
+                <div class="card-front">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3214/3214950.png" alt="Цветы" class="card-image">
+                    <h2>Открытка</h2>
+                    <p class="click-hint">👇 Нажми на меня</p>
+                </div>
+                <div class="card-back">
+                    <h2>С праздником весны!</h2>
+                    <p>Пусть каждый день дарит улыбки, цветы и приятные сюрпризы!</p>
+                    <p class="signature">С любовью, ваши коллеги 💐</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Поздравительный слайдер -->
+        <section class="wishes-section">
+            <h2 class="section-title">Тёплые пожелания</h2>
+            <div class="slider-container">
+                <button class="slider-btn prev" id="prevWish">←</button>
+                <div class="wishes-slider" id="wishesSlider">
+                    <div class="wish-card">
+                        <div class="wish-icon">🌸</div>
+                        <h3>Нежности</h3>
+                        <p>Желаю быть нежной, как первые весенние цветы, и прекрасной, как сама весна!</p>
+                    </div>
+                    <div class="wish-card">
+                        <div class="wish-icon">💐</div>
+                        <h3>Красоты</h3>
+                        <p>Пусть ваша красота расцветает с каждым днём, а комплименты звучат бесконечно!</p>
+                    </div>
+                    <div class="wish-card">
+                        <div class="wish-icon">✨</div>
+                        <h3>Счастья</h3>
+                        <p>Пусть каждый день будет наполнен радостью, улыбками и приятными сюрпризами!</p>
+                    </div>
+                    <div class="wish-card">
+                        <div class="wish-icon">💝</div>
+                        <h3>Любви</h3>
+                        <p>Желаю быть любимыми и любить, купаться в заботе и внимании!</p>
+                    </div>
+                    <div class="wish-card">
+                        <div class="wish-icon">🌺</div>
+                        <h3>Вдохновения</h3>
+                        <p>Пусть весна подарит вдохновение для новых свершений и ярких идей!</p>
+                    </div>
+                </div>
+                <button class="slider-btn next" id="nextWish">→</button>
+            </div>
+            <div class="slider-dots" id="sliderDots"></div>
+        </section>
+
+        <!-- Поздравление по имени -->
+        <section class="personal-wish">
+            <h2 class="section-title">Персональное поздравление</h2>
+            <div class="name-form">
+                <input type="text" id="nameInput" placeholder="Введите ваше имя" class="name-input">
+                <button id="wishButton" class="wish-button">Получить поздравление ✨</button>
+            </div>
+            <div class="personal-message" id="personalMessage"></div>
+        </section>
+
+        <!-- Букет цветов (интерактивный) -->
+        <section class="flower-bouquet">
+            <h2 class="section-title">Собери свой букет</h2>
+            <p class="bouquet-hint">Нажимай на цветы, чтобы собрать букет!</p>
+            <div class="flowers-grid" id="flowersGrid">
+                <div class="flower-item" data-flower="🌸">🌸</div>
+                <div class="flower-item" data-flower="🌷">🌷</div>
+                <div class="flower-item" data-flower="🌹">🌹</div>
+                <div class="flower-item" data-flower="🌼">🌼</div>
+                <div class="flower-item" data-flower="🌻">🌻</div>
+                <div class="flower-item" data-flower="🌺">🌺</div>
+                <div class="flower-item" data-flower="🌸">🌸</div>
+                <div class="flower-item" data-flower="🌷">🌷</div>
+                <div class="flower-item" data-flower="🌹">🌹</div>
+            </div>
+            <div class="collected-bouquet" id="collectedBouquet">
+                <p>Ваш букет: <span id="bouquetDisplay"></span></p>
+                <button id="resetBouquet" class="reset-button">Собрать заново</button>
+            </div>
+        </section>
+
+        <!-- Музыкальная открытка -->
+        <section class="music-section">
+            <button id="playMusic" class="music-button">
+                <span class="music-icon">🎵</span>
+                Включить праздничную музыку
+            </button>
+            <audio id="bgMusic" loop>
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            </audio>
+        </section>
+
+        <!-- Финальное поздравление -->
+        <section class="final-wish">
+            <div class="final-message">
+                <h2>С Международным женским днём!</h2>
+                <p>Пусть весна цветёт в вашем сердце круглый год!</p>
+                <div class="final-flowers">🌸 🌷 🌹 🌼 🌻 🌺</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Кнопка для запуска конфетти -->
+    <button id="startConfetti" class="confetti-button">🎉 Запустить конфетти</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

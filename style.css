@@ -1,0 +1,575 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink-light: #fff0f5;
+    --pink-medium: #ffb6c1;
+    --pink-dark: #ff69b4;
+    --purple-light: #e6e6fa;
+    --purple-medium: #dda0dd;
+    --gold: #ffd700;
+    --white: #ffffff;
+    --shadow: 0 4px 20px rgba(255, 105, 180, 0.2);
+}
+
+body {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    background: linear-gradient(135deg, var(--pink-light) 0%, var(--purple-light) 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Цветущая сакура (фоновые цветы) */
+.cherry-blossoms {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.cherry-blossoms::before,
+.cherry-blossoms::after {
+    content: '🌸';
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.2;
+    animation: fall 10s linear infinite;
+}
+
+.cherry-blossoms::before {
+    left: 10%;
+    animation-duration: 8s;
+}
+
+.cherry-blossoms::after {
+    right: 10%;
+    animation-duration: 12s;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0.2;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.1;
+    }
+}
+
+/* Контейнер для конфетти */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.confetti {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: confetti-fall 3s linear forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Основной контейнер */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Главный заголовок */
+.hero {
+    text-align: center;
+    padding: 4rem 0;
+}
+
+.main-title {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.title-word {
+    display: inline-block;
+    margin: 0 0.5rem;
+    animation: bounce 2s ease infinite;
+}
+
+.title-word:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.title-word:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px var(--pink-medium), 0 0 20px var(--pink-medium);
+    }
+    to {
+        text-shadow: 0 0 20px var(--pink-dark), 0 0 40px var(--pink-dark);
+    }
+}
+
+.flower-decoration {
+    font-size: 3rem;
+    animation: rotate 10s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Интерактивная открытка */
+.greeting-card {
+    display: flex;
+    justify-content: center;
+    perspective: 1000px;
+    margin: 3rem 0;
+}
+
+.card {
+    width: 300px;
+    height: 400px;
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.8s;
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.card-front {
+    background: linear-gradient(145deg, var(--pink-medium), var(--purple-medium));
+    color: white;
+}
+
+.card-back {
+    background: white;
+    color: var(--pink-dark);
+    transform: rotateY(180deg);
+}
+
+.card-image {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+
+.click-hint {
+    position: absolute;
+    bottom: 20px;
+    animation: bounce 1s ease infinite;
+}
+
+/* Слайдер с пожеланиями */
+.wishes-section {
+    margin: 4rem 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--pink-dark);
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.section-title::before,
+.section-title::after {
+    content: '🌸';
+    font-size: 2rem;
+    margin: 0 1rem;
+    opacity: 0.5;
+}
+
+.slider-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.wishes-slider {
+    display: flex;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    gap: 1rem;
+    padding: 1rem 0;
+}
+
+.wish-card {
+    min-width: 280px;
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s;
+}
+
+.wish-card:hover {
+    transform: scale(1.05);
+}
+
+.wish-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.wish-card h3 {
+    color: var(--pink-dark);
+    margin-bottom: 0.5rem;
+}
+
+.slider-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: var(--pink-dark);
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: var(--shadow);
+}
+
+.slider-btn:hover {
+    background: var(--purple-medium);
+    transform: scale(1.1);
+}
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--pink-medium);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.dot.active {
+    background: var(--pink-dark);
+    transform: scale(1.3);
+}
+
+/* Персональное поздравление */
+.personal-wish {
+    margin: 4rem 0;
+}
+
+.name-form {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.name-input {
+    padding: 1rem;
+    border: 2px solid var(--pink-medium);
+    border-radius: 10px;
+    width: 300px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.name-input:focus {
+    outline: none;
+    border-color: var(--pink-dark);
+}
+
+.wish-button {
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--pink-dark), var(--purple-medium));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.wish-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+}
+
+.personal-message {
+    text-align: center;
+    font-size: 1.3rem;
+    padding: 2rem;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    min-height: 100px;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.personal-message.show {
+    opacity: 1;
+}
+
+/* Интерактивный букет */
+.flower-bouquet {
+    margin: 4rem 0;
+    text-align: center;
+}
+
+.bouquet-hint {
+    color: var(--pink-dark);
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+.flowers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 1rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+.flower-item {
+    font-size: 3rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    padding: 0.5rem;
+    border-radius: 10px;
+}
+
+.flower-item:hover {
+    transform: scale(1.2);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.flower-item.picked {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.collected-bouquet {
+    font-size: 2rem;
+    padding: 1rem;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.reset-button {
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    background: var(--pink-medium);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.reset-button:hover {
+    background: var(--pink-dark);
+    color: white;
+}
+
+/* Музыкальная секция */
+.music-section {
+    text-align: center;
+    margin: 4rem 0;
+}
+
+.music-button {
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--gold), var(--pink-dark));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: var(--shadow);
+}
+
+.music-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px rgba(255, 215, 0, 0.4);
+}
+
+.music-button.playing {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Финальное поздравление */
+.final-wish {
+    margin: 6rem 0;
+    text-align: center;
+}
+
+.final-message {
+    background: linear-gradient(145deg, var(--white), var(--pink-light));
+    padding: 3rem;
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+    animation: glow 3s infinite alternate;
+}
+
+.final-message h2 {
+    font-size: 2.5rem;
+    color: var(--pink-dark);
+    margin-bottom: 1rem;
+}
+
+.final-message p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    color: var(--purple-medium);
+}
+
+.final-flowers {
+    font-size: 2.5rem;
+    animation: rotate 10s linear infinite;
+}
+
+/* Кнопка конфетти */
+.confetti-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--pink-dark), var(--gold));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+}
+
+.confetti-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px rgba(255, 105, 180, 0.5);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+    
+    .name-form {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .name-input {
+        width: 100%;
+    }
+    
+    .slider-container {
+        flex-direction: column;
+    }
+    
+    .wishes-slider {
+        width: 100%;
+    }
+    
+    .section-title::before,
+    .section-title::after {
+        display: none;
+    }
+}
+
+/* Анимации для появления элементов */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section {
+    animation: fadeInUp 1s ease-out;
+}
